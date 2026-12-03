@@ -4,3 +4,9 @@
 @media(max-width:600px){.gallery-wide{grid-column:auto}}
 
 /* Vercel preview refresh */
+
+/* Responsive images: preserve complete renders and technical boards. */
+.gallery-grid{align-items:start;gap:24px}.gallery img{height:auto;min-height:0;object-fit:contain}.gallery figcaption{position:static;clip:auto;padding:14px 16px;font-size:14px;line-height:1.5;color:var(--muted)}
+img[data-image-kind="board"]{object-fit:contain}.gallery a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+@media(max-width:600px){.hero{display:block;min-height:0;padding-top:68px}.hero>img{position:relative;inset:auto;width:100%;height:auto;object-fit:contain}.hero .hero-copy{position:relative;padding:28px 0 36px}.hero .shade{display:none}.hero .breadcrumb{margin-bottom:24px}.hero .lead{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
