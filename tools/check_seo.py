@@ -30,7 +30,7 @@ def local_file(url,base):
  p=(ROOT/unquote(u.path).lstrip('/'))
  if p.is_dir():p=p/'index.html'
  return p
-pages=[Page(p) for p in [ROOT/'index.html',*sorted(ROOT.glob('projects/*/index.html')),*sorted(ROOT.glob('services/*/index.html')),ROOT/'sl/index.html',ROOT/'hr/index.html']]
+pages=[Page(p) for p in [ROOT/'index.html',*sorted(ROOT.glob('projects/*/index.html')),*sorted(ROOT.glob('services/*/index.html')),ROOT/'sl/index.html',ROOT/'hr/index.html',ROOT/'apps/index.html',ROOT/'sl/apps/index.html',ROOT/'hr/apps/index.html',ROOT/'de/apps/index.html']]
 errors=[];titles=set();image_count=0;link_count=0
 for p in pages:
  base=canonical(p.path)
@@ -58,6 +58,10 @@ for p in pages:
    target=local_file(value,base)
    if target is not None:
     link_count+=1;require(target.is_file(),'missing internal resource '+value)
+ if p.path.parent.name=='apps':
+  alt={x.get('hreflang'):x.get('href') for x in p.links('alternate') if x.get('hreflang')}
+  require(alt=={k:ORIGIN+('/apps/' if k in ('en','x-default') else '/'+k+'/apps/') for k in ('en','sl','hr','de','x-default')},'incorrect app language alternates')
+  require({'parcel-studio','groundproof'}<=p.ids,'app sections missing')
  # Main landing pages must advertise reciprocal, real language URLs.
  if base in [ORIGIN+'/',ORIGIN+'/sl/',ORIGIN+'/hr/']:
   alts={x.get('hreflang'):x.get('href') for x in p.links('alternate') if x.get('hreflang')}
