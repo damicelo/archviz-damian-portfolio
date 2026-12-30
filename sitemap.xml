@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://archvizdamian.com/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://archvizdamian.com/assets/images/gorenjska/13-presentation-board.webp</image:loc>
     </image:image>
@@ -524,7 +524,7 @@
   </url>
   <url>
     <loc>https://archvizdamian.com/sl/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://archvizdamian.com/assets/images/gorenjska/13-presentation-board.webp</image:loc>
     </image:image>
@@ -672,7 +672,7 @@
   </url>
   <url>
     <loc>https://archvizdamian.com/hr/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://archvizdamian.com/assets/images/gorenjska/13-presentation-board.webp</image:loc>
     </image:image>
@@ -818,4 +818,8 @@
       <image:loc>https://archvizdamian.com/assets/images/38-adriatic-terrace-architectural-visualization-64b1b705b4.webp</image:loc>
     </image:image>
   </url>
+  <url><loc>https://archvizdamian.com/apps/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://archvizdamian.com/sl/apps/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://archvizdamian.com/hr/apps/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://archvizdamian.com/de/apps/</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>
