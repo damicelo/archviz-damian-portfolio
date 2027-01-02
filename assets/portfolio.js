@@ -98,7 +98,7 @@
     stage.querySelector('img')?.remove();
     stage.prepend(image);
     one('.full').href=src;
-    one('.links span').textContent=(position+1)+' / '+photos.length;
+    one('.links [role=status]').textContent=(position+1)+' / '+photos.length;
     select([...rail.children],rail.children[position]);
   }
   function openProject(card) {
