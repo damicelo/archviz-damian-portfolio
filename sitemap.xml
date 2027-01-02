@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://archvizdamian.com/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image>
       <image:loc>https://archvizdamian.com/assets/images/gorenjska/13-presentation-board.webp</image:loc>
     </image:image>
@@ -147,6 +147,33 @@
     <image:image>
       <image:loc>https://archvizdamian.com/assets/images/38-adriatic-terrace-architectural-visualization-64b1b705b4.webp</image:loc>
     </image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/sindelfingen-rain.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/sindelfingen-autumn.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/sindelfingen-snow.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/sindelfingen-aerial.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/sindelfingen-living.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/braeunlingen-kitchen.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/braeunlingen-dining.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/braeunlingen-spa.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/braeunlingen-cellar.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/loewe-dusk.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/loewe-winter.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/loewe-garden.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/loewe-dining.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/loewe-bedroom.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/pineta-night.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/pineta-day.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/nomago-rain.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/nomago-aerial.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/nomago-evening.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/nomago-pavilion.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/nomago-canopy.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/braeunlingen-terraces.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/braeunlingen-street.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/braeunlingen-winter.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/sindelfingen-kitchen.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/sindelfingen-dining.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/sindelfingen-bath.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://archvizdamian.com/projects/a-frame-dora/</loc>
@@ -524,7 +551,7 @@
   </url>
   <url>
     <loc>https://archvizdamian.com/sl/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image>
       <image:loc>https://archvizdamian.com/assets/images/gorenjska/13-presentation-board.webp</image:loc>
     </image:image>
@@ -669,10 +696,37 @@
     <image:image>
       <image:loc>https://archvizdamian.com/assets/images/38-adriatic-terrace-architectural-visualization-64b1b705b4.webp</image:loc>
     </image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/sindelfingen-rain.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/sindelfingen-autumn.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/sindelfingen-snow.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/sindelfingen-aerial.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/sindelfingen-living.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/braeunlingen-kitchen.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/braeunlingen-dining.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/braeunlingen-spa.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/braeunlingen-cellar.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/loewe-dusk.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/loewe-winter.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/loewe-garden.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/loewe-dining.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/loewe-bedroom.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/pineta-night.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/pineta-day.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/nomago-rain.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/nomago-aerial.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/nomago-evening.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/nomago-pavilion.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/nomago-canopy.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/braeunlingen-terraces.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/braeunlingen-street.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/braeunlingen-winter.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/sindelfingen-kitchen.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/sindelfingen-dining.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/sindelfingen-bath.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://archvizdamian.com/hr/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image>
       <image:loc>https://archvizdamian.com/assets/images/gorenjska/13-presentation-board.webp</image:loc>
     </image:image>
@@ -817,6 +871,33 @@
     <image:image>
       <image:loc>https://archvizdamian.com/assets/images/38-adriatic-terrace-architectural-visualization-64b1b705b4.webp</image:loc>
     </image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/sindelfingen-rain.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/sindelfingen-autumn.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/sindelfingen-snow.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/sindelfingen-aerial.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/sindelfingen-living.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/braeunlingen-kitchen.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/braeunlingen-dining.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/braeunlingen-spa.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/braeunlingen-cellar.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/loewe-dusk.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/loewe-winter.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/loewe-garden.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/loewe-dining.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/loewe-bedroom.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/pineta-night.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/pineta-day.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/nomago-rain.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/nomago-aerial.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/nomago-evening.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/nomago-pavilion.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/nomago-canopy.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/braeunlingen-terraces.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/braeunlingen-street.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/braeunlingen-winter.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/sindelfingen-kitchen.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/sindelfingen-dining.webp</image:loc></image:image>
+    <image:image><image:loc>https://archvizdamian.com/assets/works/sindelfingen-bath.webp</image:loc></image:image>
   </url>
   <url><loc>https://archvizdamian.com/apps/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://archvizdamian.com/sl/apps/</loc><lastmod>2026-12-30</lastmod></url>
