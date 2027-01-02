@@ -152,3 +152,81 @@ dialog{padding:0 12px}.stage button{height:40px;width:40px;top:auto;bottom:0;tra
 dialog[open]{gap:6px}.bar{position:absolute;top:4px;right:8px;z-index:3;padding:0}.bar div,.rail{display:none}.links{padding:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Film controls remain separate from the photo links. */
+.play{display:inline-flex;align-items:center;color:#fff;gap:10px;justify-content:center;line-height:1.2;font-size:.95rem;white-space:nowrap;min-height:44px}
+.playmark,.close-film{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;border:1px solid #fffc;background:#0a17165c;transition:background .2s,color .2s}
+.playmark svg{width:18px;height:18px}
+.play:hover .playmark,.play:focus-visible .playmark,.close-film:hover{background:#fff;color:#15211d}
+.play time{font-variant-numeric:tabular-nums;font-size:.83rem;color:#fff;opacity:.88}
+.reel{margin-left:10px;text-shadow:0 1px 5px #000b}
+.reel .playmark{background:#16201a75;backdrop-filter:blur(8px)}
+.reel time{border-left:1px solid #fff9;padding-left:10px}
+.filmcard{position:relative;min-width:0}
+.filmcard>.card{width:100%;height:100%}
+.badge{position:absolute;top:14px;left:14px;background:#0a1716b8;backdrop-filter:blur(10px);border:1px solid #fff6;padding:0 12px 0 9px;border-radius:24px;min-height:36px;font-size:.875rem;gap:6px}
+.badge:hover,.watch:hover{background:#192d29}
+.badge .playmark,.watch .playmark{border:none;background:none!important;color:#fff!important;height:20px;width:18px}
+.badge .playmark svg,.watch .playmark svg{width:16px;height:16px}
+.watch{border:1px solid #fff8;border-radius:24px;padding:8px 16px;gap:6px}
+.cinema{padding:0;background:#090c0c;overflow:hidden}
+.cinema[open]{gap:0}
+.moviebar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top)) max(18px,3vw,env(safe-area-inset-right)) 10px max(18px,3vw,env(safe-area-inset-left))}
+.moviebar h2{font-size:clamp(1.35rem,2.1vw,2.35rem);letter-spacing:-.02em}
+.close-film{width:46px;height:46px}
+.screen{position:relative;background:#000;flex:auto;min-height:0;margin-bottom:env(safe-area-inset-bottom)}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.film-error{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:20px;background:#141a19ed;text-align:center;border-radius:6px}
+.film-error button{display:block;color:white;text-decoration:underline;padding:12px;margin:auto}
+@media(max-width:950px){
+  .actions{flex-wrap:wrap}
+  .reel{margin:2px 0 0;flex-basis:100%;justify-content:flex-start}
+  .intro{padding-block:36px 24px}
+}
+@media(max-width:760px){
+  .reel{font-size:.92rem;margin-top:8px}
+  .reel .playmark{width:38px;height:38px}
+  .actions{gap:9px}
+  .badge{top:9px;left:9px;min-height:33px;padding:0 9px 0 7px;font-size:.82rem;gap:4px}
+  .badge:after{content:'';position:absolute;inset:-6px}
+  .badge time{font-size:.78rem}
+  .links{gap:5px 14px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+  .watch{padding:6px 12px;font-size:.88rem;min-height:40px}
+  .filmcard .card i{display:none}
+}
+@media(max-width:389px){.actions{gap:6px}.caption{padding:10px}.filmcard .caption strong{font-size:1.04rem}}
+@media(max-height:540px) and (orientation:landscape){
+ .moviebar{padding-block:3px}.close-film{width:36px;height:36px}
+ .moviebar h2{font-size:1.12rem}.links:has(.watch:not([hidden])){font-size:.85rem;gap:12px}
+}
+/* The full extent of the masterplan and the entire canopy must stay visible. */
+.card:is([data-key=bizjak],[data-key=nomago]){
+  background:#17251f;flex-direction:column;justify-content:center;align-items:stretch
+}
+.card:is([data-key=bizjak],[data-key=nomago]) img{position:static;object-fit:contain;flex:1;min-height:0;transform:none}
+.card:is([data-key=bizjak],[data-key=nomago]):after{display:none}
+.card:is([data-key=bizjak],[data-key=nomago]) .caption{padding:9px clamp(11px,1vw,22px) 12px}
+.card:is([data-key=bizjak],[data-key=nomago]) small{margin-top:3px}
+.slides [data-hero=bizjak] img,.slides [data-hero=nomago] img{object-fit:contain;background:#121d18}
+.hero:has([data-cover=bizjak]),.hero:has([data-cover=nomago]){background:#15231f}
+.hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])):after{display:none}
+.landscape:is([data-cover=bizjak],[data-cover=nomago]){inset:calc(10vh + 22px) var(--pad) calc(10vh + 22px) 44%;display:grid;place-items:center}
+.landscape:is([data-cover=bizjak],[data-cover=nomago]) img{object-fit:contain;object-position:center}
+.hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])) .intro{max-width:37vw}
+.hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])) h1{font-size:min(5.5vw,9vh)}
+.hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])) .actions{flex-wrap:wrap}
+.hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])) .reel{margin-left:0;flex-basis:100%;justify-content:left}
+@media(max-width:1050px){
+  .hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])) .intro{max-width:none;padding:18px 0}
+  .hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])) h1{font-size:clamp(2rem,6.7vw,3rem);margin:8px 0}
+  .hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])) h1 br{display:none}
+  .hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])) h1 em:before{content:' '}
+  .hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])) .actions{margin-top:12px}
+  .landscape:is([data-cover=bizjak],[data-cover=nomago]){position:relative;inset:auto;order:1;aspect-ratio:16/9;max-height:40svh;width:100%;margin:auto}
+  .showcase{order:2}
+  .hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])) .showcase{padding-top:10px}
+}
+@media(max-width:560px){
+  .hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])) .sub{font-size:.92rem}
+  .hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])) .intro{padding-bottom:8px}
+}

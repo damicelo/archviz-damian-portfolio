@@ -18,7 +18,7 @@
   document.addEventListener('click', e => { if (!menu.contains(e.target)) setMenu(false); });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && nav.classList.contains('open')) {setMenu(false);menu.focus();}
-    if (!dialog.open) return;
+    if (!dialog.open || cinema.open) return;
     if (e.key === 'ArrowLeft') show(position - 1);
     if (e.key === 'ArrowRight') show(position + 1);
   });
@@ -69,7 +69,10 @@
     const start=(page-1)*pageSize-(orphan && page===count ? 3 : 0);
     const end=page*pageSize-(orphan && page===count-1 ? 3 : 0);
     const visible=matches.slice(start,end);
-    cards.forEach(c => c.hidden = !visible.includes(c));
+    cards.forEach(c => {
+      const area=c.closest('.filmcard')||c;
+      area.hidden=!visible.includes(c);
+    });
     pages.replaceChildren();
     if (count < 2) return;
     for(let i=1;i<=count;i++) {
@@ -100,6 +103,7 @@
   }
   function openProject(card) {
     current=card;
+    watch.hidden=!filmByKey(card.dataset.key.replace(/-inside$/,''));
     photos=card.dataset.photos.split(' ');
     one('#galleryTitle').textContent=card.querySelector('strong').textContent;
     one('.bar small').textContent=card.querySelector('small').textContent;
@@ -124,10 +128,94 @@
     show(0);
     if (!dialog.open) dialog.showModal();
   }
+  const cinema=one('.cinema'), video=one('.screen video'), errorBox=one('.film-error');
+  const controls=all('[data-film]'), watch=one('.watch');
+  const filmByKey=key=>controls.find(c=>c.dataset.film===key);
+  let stream=null, loading=null, request=0, activeFilm=null;
+
+  function releaseFilm(){
+    request++;
+    video.onerror=null;
+    video.pause();
+    if(stream){stream.destroy();stream=null;}
+    video.removeAttribute('src');
+    video.load();
+  }
+
+  function library(){
+    if (!loading) loading=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='/assets/vendor/hls-1.6.13.light.min.js';
+      script.onload=()=>resolve(window.Hls);
+      script.onerror=()=>{loading=null;script.remove();reject(new Error('HLS'));};
+      document.head.append(script);
+    });
+    return loading;
+  }
+
+  async function playFilm(control, low=false){
+    releaseFilm();
+    const id=request;
+    activeFilm=control;
+    const {film,title,poster}=control.dataset;
+    one('#cinema-title').textContent=title;
+    errorBox.hidden=true;
+    video.poster=poster;
+    if(!cinema.open) cinema.showModal();
+    const mobile=low || matchMedia('(max-width: 900px), (pointer: coarse) and (max-height: 600px)').matches
+      || navigator.connection?.saveData || /(^|-)2g|3g/.test(navigator.connection?.effectiveType||'');
+    const mp4=film==='pineta'||(film==='highlights' && mobile);
+    const src='/assets/films/'+film+'-'+(mobile?'720':'1080')+(mp4?'.mp4':'/main.m3u8');
+    const fail=()=>{
+      if(id!==request) return;
+      if(!mobile && video.currentTime<0.5){playFilm(control,true);return;}
+      errorBox.hidden=false;
+    };
+    try{
+      if(mp4 || video.canPlayType('application/vnd.apple.mpegurl')){
+        video.src=src;
+      }else{
+        const Hls=await library();
+        if(id!==request) return;
+        if(!Hls?.isSupported()){fail();return;}
+        stream=new Hls({maxBufferLength:15,maxMaxBufferLength:22,backBufferLength:20});
+        stream.on(Hls.Events.ERROR,(_,details)=>{if(details.fatal) fail();});
+        stream.loadSource(src);
+        stream.attachMedia(video);
+      }
+      video.onerror=fail;
+      await video.play();
+    }catch(e){
+      if(id!==request||e.name==='AbortError') return;
+      if(e.name==='NotAllowedError'){video.preload='metadata';return;}
+      fail();
+    }
+  }
+
+  function visitMovie(control){
+    history.pushState({film:true},'','#film-'+control.dataset.film);
+    playFilm(control);
+  }
+  controls.forEach(control=>control.onclick=()=>visitMovie(control));
+  watch.onclick=()=>visitMovie(filmByKey(current.dataset.key.replace(/-inside$/,'')));
+  one('.film-error button').onclick=()=>playFilm(activeFilm,true);
+  one('.close-film').onclick=()=>cinema.close();
+  cinema.addEventListener('close',()=>{
+    releaseFilm();
+    if(!location.hash.startsWith('#film-')) return;
+    if(history.state?.film) history.back();
+    else history.replaceState(null,'',location.pathname+location.search);
+  });
+
   const route=()=>{
     const hash=location.hash.slice(1);
+    if(hash.startsWith('film-')){
+      const control=filmByKey(hash.slice(5));
+      if(control){playFilm(control);return;}
+    }
+    if(cinema.open) cinema.close();
     const target=cardFor(hash.replace(/^project-/,''));
-    if(target) {openProject(target);return;}
+    if(target) {if(!dialog.open || target!==current) openProject(target);return;}
     if(dialog.open) dialog.close();
     if(['interiors','concepts','glamping-stays'].includes(hash)){
       render(hash==='interiors'?'interior':'resort',1);
