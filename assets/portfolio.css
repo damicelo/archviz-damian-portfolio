@@ -11,7 +11,7 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 [hidden]{display:none!important}
 .skip{position:absolute;top:-150px;background:white;padding:12px;z-index:10}.skip:focus{top:0}
 .hero{isolation:isolate;color:#fff;position:relative;background:#242a24;display:flex;flex-direction:column;justify-content:space-between;padding:0 var(--pad);min-height:clamp(605px,74svh,990px)}
-.landscape,.landscape img,.hero:after,.card:after{position:absolute;inset:0}
+.landscape,.landscape img,.hero:after{position:absolute;inset:0}
 .landscape{z-index:-2;overflow:hidden}
 .landscape img{object-position:55% 52%;transition:opacity .7s ease}
 .hero:after{content:'';z-index:-1;background:linear-gradient(180deg,#0d151868,transparent 25%,transparent 71%,#090f11a3),linear-gradient(90deg,rgba(8,16,15,.72),rgba(8,15,12,.46) 33%,rgba(0,0,0,.03) 71%)}
@@ -28,8 +28,8 @@ nav a:hover,.location:hover,.social a:hover,.textlink:hover,.detail:hover,.full:
 .intro{padding:clamp(42px,6.5vh,110px) 0}
 .eyebrow{display:flex;align-items:center;gap:14px;font-size:.8rem;text-transform:uppercase;letter-spacing:.2em;font-weight:600}
 .eyebrow:before{content:'';display:block;width:38px;height:1px;background:currentColor}
-h1{font-size:clamp(4.5rem,min(6.6vw,10vh),8.6rem);margin:22px 0;line-height:.98}
-h1 em{font-weight:normal}
+h1{font-size:clamp(3.75rem,min(5.8vw,9vh),7.6rem);margin:18px 0;line-height:1.09;letter-spacing:.012em;word-spacing:.035em;text-shadow:0 2px 12px #0005}
+h1 em{font-weight:normal;letter-spacing:.022em}
 .sub{text-wrap:balance;max-width:26em;font-size:clamp(1.05rem,1.27vw,1.35rem);line-height:1.5;text-shadow:0 1px 5px #0005}
 .actions{gap:14px;margin-top:30px}
 .btn{justify-content:center;min-height:49px;gap:11px;background:var(--paper);color:#15211d;border:1px solid transparent;padding:12px 24px;font-weight:500;line-height:1.25;font-size:.96rem;border-radius:4px;transition:background .22s}
@@ -52,15 +52,36 @@ h1 em{font-weight:normal}
 .filters button[aria-pressed=true]{color:#111;font-weight:600}
 .filters button:hover:after,.filters button[aria-pressed=true]:after{transform:scaleX(1)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.25vw,28px)}
-.card{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.28;display:flex;align-items:flex-end;color:white;background:#2c332e;border-radius:5px}
-.card img{position:absolute;inset:0;z-index:-2;transition:transform .6s ease}
-.card:after{content:'';background:linear-gradient(transparent 34%,rgba(4,13,16,.83));z-index:-1}
-.card:hover img{transform:scale(1.045)}
-.card i{position:absolute;top:15px;right:15px;background:#1a221e73;padding:7px;border-radius:50%;opacity:0;transition:.2s}
-.card:hover i,.card:focus-visible i{opacity:1}
-.caption{padding:clamp(17px,1.6vw,36px);text-shadow:0 1px 5px #0004}
-.caption strong{display:block;font:normal clamp(1.3rem,1.82vw,2.5rem)/1.08 var(--serif);letter-spacing:-.025em;text-wrap:balance}
+/* Each photo owns its frame. Titles and controls never cover the architecture. */
+.card{display:flex;flex-direction:column;position:relative;min-width:0;overflow:hidden;border-radius:5px;color:#fff;background:#17251f;transition:background .22s}
+.card:hover,.card:focus-visible{background:#263e34}
+.card i{display:none}
+.frame{display:block;position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;flex:none;background:#101914}
+.frame img{position:absolute;inset:0;object-fit:contain}
+.caption{display:flex;flex:1;flex-direction:column;justify-content:flex-start;padding:11px clamp(12px,1vw,22px) 13px;overflow-wrap:anywhere}
+.caption strong{display:block;font:normal clamp(1.25rem,1.66vw,2.4rem)/1.13 var(--serif);letter-spacing:0;text-wrap:balance}
 .caption small,.bar small{display:block;font-size:.9rem;margin-top:6px}
+.caption small{line-height:1.35;color:#ced8d1;margin-top:4px}
+.filmcard small{padding-right:72px;margin-block:auto 0;padding-top:5px;min-height:26px;display:block}
+/* Trim empty sky or foreground on taller renders, keeping the roof and grounds. */
+.card:is([data-key=gorenjska],[data-key=kozarica],[data-key=ana],[data-key=aframe],[data-key=aurora],[data-key=pag],[data-key=bled]) img{object-fit:cover}
+.card[data-key=gorenjska] img{object-position:center 42%}
+.card[data-key=ana] img{object-position:center 48%}
+.card[data-key=aframe] img{object-position:center 56%}
+.card[data-key=aurora] img{object-position:right 42%}
+.card[data-key=pag] img{object-position:right 32%}
+.card[data-key=bled] img{object-position:center 29%}
+/* Keep both ends of panoramic buildings, with a tighter view where there is room. */
+.card:is([data-key=braeunlingen-inside],[data-key=lenart]) img{height:89%;margin-block:auto}
+.card:is([data-key=braeunlingen-inside],[data-key=lenart]) img{object-fit:cover}
+.card[data-key=braeunlingen-inside] img{object-position:56% center}
+.card[data-key=amadria] img{object-fit:contain}
+.card[data-key=lenart] img{object-position:48% center}
+/* Presentation boards: show one complete scene, open the original on click. */
+.card:is([data-key=visanel],[data-key=tenero],[data-key=pineta]) img{height:auto;inset:auto}
+.card[data-key=visanel] img{width:136%;top:-2%;right:-2%}
+.card[data-key=tenero] img{width:202%;bottom:0;left:-.5%}
+.card[data-key=pineta] img{width:218%;bottom:0;left:-.5%}
 .pages{justify-content:center;margin-top:26px;gap:7px}.pages:empty{display:none}
 .pages button{width:44px;height:44px;border-radius:50%}.pages button:hover{background:#e2e4df}.pages button[aria-current]{background:var(--ink);color:white}
 #resort,.studio{display:grid;grid-template-columns:1fr 1fr}
@@ -99,7 +120,7 @@ dialog::backdrop{background:#101413}
 .links span{color:#d4d8d5}.detail,.full{padding:8px 0;border-bottom:1px solid #fff8}
 @media(max-width:1100px){
 .toolbar{flex-direction:column;align-items:start;gap:12px}.filters{gap:5px 25px}
-.card{aspect-ratio:1}.caption small{font-size:.82rem}
+.caption small{font-size:.82rem}
 header{gap:2.7vw}nav{gap:16px}
 }
 @media(max-width:900px){
@@ -109,16 +130,16 @@ header{gap:2.7vw}nav{gap:16px}
 .menu[aria-expanded=true] span:first-child{transform:translateY(3.75px) rotate(45deg)}.menu[aria-expanded=true] span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
 nav{display:none;position:absolute;left:0;right:0;top:100%;padding:20px;background:#16231ffb;box-shadow:0 8px 20px #0003}
 nav.open{display:grid;gap:0}nav a{border-bottom:1px solid #fff3}
-.grid{grid-template-columns:repeat(2,1fr)}.card{aspect-ratio:1.42}
-.caption strong{font-size:1.6rem}
+.grid{grid-template-columns:repeat(2,1fr)}
+.caption strong{font-size:clamp(1.3rem,3.2vw,1.6rem)}
 .slides{gap:9px}.slides button{width:8vw}
 }
 @media(max-width:760px){
 #resort,.studio{display:block}#resort img{position:static;width:100%;height:32vh}
 #resort div,.studio,footer{padding:44px var(--pad)}
 #services{margin-top:42px}
-.hero{min-height:max(635px,79svh)}.hero:after{background:linear-gradient(#07110e91,rgba(9,17,14,.18) 22%,rgba(7,15,13,.44) 54%,#081210bf),linear-gradient(90deg,#09141067,transparent)}
-h1{font-size:clamp(3.2rem,10.6vw,4.5rem);line-height:1}
+.hero{min-height:max(635px,79svh)}.hero:after{background:linear-gradient(#07110e91,rgba(9,17,14,.31) 22%,rgba(7,15,13,.52) 54%,#081210bf),linear-gradient(90deg,#09141067,transparent)}
+h1{font-size:clamp(2.8rem,9.3vw,4rem)}
 .sub{max-width:390px;font-size:1.02rem}
 .showcase{flex-direction:column;gap:8px;align-items:flex-start}
 .slides{width:100%;max-width:440px;gap:11px}
@@ -129,7 +150,7 @@ h1{font-size:clamp(3.2rem,10.6vw,4.5rem);line-height:1}
 header{height:68px;gap:14px}.langs{gap:10px;font-size:.78rem}.brand{font-size:.86rem;letter-spacing:.045em}
 .intro{padding:66px 0 22px}
 .landscape img{object-position:54% center}
-h1{font-size:clamp(2.75rem,11.9vw,4rem);margin:17px 0}
+h1{font-size:clamp(2rem,10.35vw,3.5rem);margin:17px 0}
 .eyebrow{font-size:.73rem;letter-spacing:.14em;gap:9px}.eyebrow:before{width:24px}.landscape[data-cover=gorenjska] img{object-position:86% center}.landscape[data-cover=nomago] img{object-position:62% center}
 .sub{max-width:340px}
 .actions{gap:8px;margin-top:23px;flex-wrap:wrap}
@@ -138,15 +159,15 @@ h1{font-size:clamp(2.75rem,11.9vw,4rem);margin:17px 0}
 .location{font-size:.88rem}
 .filters{gap:0 19px}.filters button{font-size:.9rem}
 .toolbar{gap:10px;margin-bottom:18px}
-.grid{gap:10px}.card{aspect-ratio:.86}.caption{padding:13px}
-.caption strong{font-size:clamp(1.15rem,4.75vw,1.6rem)}.caption small{font-size:.78rem;line-height:1.3}
-.card:after{background:linear-gradient(transparent 23%,#020b0de0)}
+.grid{gap:10px}.caption{padding:10px}
+.caption strong{font-size:clamp(1.06rem,4.5vw,1.4rem)}.caption small{font-size:.78rem;line-height:1.3}
+
 dialog{padding:0 12px}.stage button{height:40px;width:40px;top:auto;bottom:0;transform:none}.rail{gap:9px}
 .links{gap:12px;font-size:.88rem}
 }
 @media(max-width:389px){
 :root{--pad:16px}header{gap:8px}.brand{font-size:.77rem}.brand svg{width:30px}
-.actions .btn{padding:10px 8px;font-size:.81rem}.actions svg{display:none}
+.actions .btn{padding:10px 8px;font-size:.81rem}.actions .btn svg{display:none}
 }
 @media(max-height:540px) and (orientation:landscape){
 dialog[open]{gap:6px}.bar{position:absolute;top:4px;right:8px;z-index:3;padding:0}.bar div,.rail{display:none}.links{padding:0}
@@ -164,8 +185,10 @@ dialog[open]{gap:6px}.bar{position:absolute;top:4px;right:8px;z-index:3;padding:
 .reel time{border-left:1px solid #fff9;padding-left:10px}
 .filmcard{position:relative;min-width:0}
 .filmcard>.card{width:100%;height:100%}
-.badge{position:absolute;top:14px;left:14px;background:#0a1716b8;backdrop-filter:blur(10px);border:1px solid #fff6;padding:0 12px 0 9px;border-radius:24px;min-height:36px;font-size:.875rem;gap:6px}
-.badge:hover,.watch:hover{background:#192d29}
+.badge{position:absolute;right:9px;bottom:4px;min-height:44px;min-width:65px;font-size:.875rem;gap:3px}
+.badge>span:not(.playmark){display:none}
+.badge:before{content:"";position:absolute;inset:7px 0;border-radius:22px;border:1px solid #fff6}
+.badge:hover:before{background:#ffffff1a}.watch:hover{background:#192d29}
 .badge .playmark,.watch .playmark{border:none;background:none!important;color:#fff!important;height:20px;width:18px}
 .badge .playmark svg,.watch .playmark svg{width:16px;height:16px}
 .watch{border:1px solid #fff8;border-radius:24px;padding:8px 16px;gap:6px}
@@ -187,8 +210,8 @@ dialog[open]{gap:6px}.bar{position:absolute;top:4px;right:8px;z-index:3;padding:
   .reel{font-size:.92rem;margin-top:8px}
   .reel .playmark{width:38px;height:38px}
   .actions{gap:9px}
-  .badge{top:9px;left:9px;min-height:33px;padding:0 9px 0 7px;font-size:.82rem;gap:4px}
-  .badge:after{content:'';position:absolute;inset:-6px}
+  .badge{right:5px;bottom:2px;min-width:59px}
+  .filmcard small{padding-right:59px;min-height:29px}
   .badge time{font-size:.78rem}
   .links{gap:5px 14px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
   .watch{padding:6px 12px;font-size:.88rem;min-height:40px}
@@ -199,26 +222,18 @@ dialog[open]{gap:6px}.bar{position:absolute;top:4px;right:8px;z-index:3;padding:
  .moviebar{padding-block:3px}.close-film{width:36px;height:36px}
  .moviebar h2{font-size:1.12rem}.links:has(.watch:not([hidden])){font-size:.85rem;gap:12px}
 }
-/* The full extent of the masterplan and the entire canopy must stay visible. */
-.card:is([data-key=la-playa],[data-key=bizjak],[data-key=nomago]){
-  background:#17251f;flex-direction:column;justify-content:center;align-items:stretch
-}
-.card:is([data-key=la-playa],[data-key=bizjak],[data-key=nomago]) img{position:static;object-fit:contain;flex:1;min-height:0;transform:none}
-.card:is([data-key=la-playa],[data-key=bizjak],[data-key=nomago]):after{display:none}
-.card:is([data-key=la-playa],[data-key=bizjak],[data-key=nomago]) .caption{padding:9px clamp(11px,1vw,22px) 12px}
-.card:is([data-key=la-playa],[data-key=bizjak],[data-key=nomago]) small{margin-top:3px}
-.slides [data-hero=la-playa] img,.slides [data-hero=bizjak] img,.slides [data-hero=nomago] img{object-fit:contain;background:#121d18}
+.slides img,.rail img{object-fit:contain;background:#121d18}
 .hero:has([data-cover=la-playa]),.hero:has([data-cover=bizjak]),.hero:has([data-cover=nomago]){background:#15231f}
 .hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])):after{display:none}
 .landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago]){inset:calc(10vh + 22px) var(--pad) calc(10vh + 22px) 44%;display:grid;place-items:center}
 .landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago]) img{object-fit:contain;object-position:center}
 .hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])) .intro{max-width:37vw}
-.hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])) h1{font-size:min(5.5vw,9vh)}
+.hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])) h1{font-size:min(4.72vw,8vh)}
 .hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])) .actions{flex-wrap:wrap}
 .hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])) .reel{margin-left:0;flex-basis:100%;justify-content:left}
 @media(max-width:1050px){
   .hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])) .intro{max-width:none;padding:18px 0}
-  .hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])) h1{font-size:clamp(2rem,6.7vw,3rem);margin:8px 0}
+  .hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])) h1{font-size:clamp(1.85rem,6.5vw,2.8rem);margin:8px 0}
   .hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])) h1 br{display:none}
   .hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])) h1 em:before{content:' '}
   .hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])) .actions{margin-top:12px}
@@ -233,3 +248,15 @@ dialog[open]{gap:6px}.bar{position:absolute;top:4px;right:8px;z-index:3;padding:
 
 #resort img{object-fit:contain;object-position:center}
 @media(max-width:760px){#resort img{height:auto;max-height:none}}
+
+@media(max-width:480px){
+  .filmcard .place{display:none}
+  .filmcard small{padding-top:6px;min-height:26px}
+}
+@media(max-width:355px){
+  .caption{padding:9px 7px}
+  .filmcard .caption{padding:9px 7px}
+  .filmcard small{font-size:.73rem;padding-right:55px}
+  .badge{min-width:52px;right:4px;bottom:1px}
+  .badge time{font-size:.71rem}
+}
