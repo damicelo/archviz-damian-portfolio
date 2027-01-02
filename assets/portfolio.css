@@ -200,33 +200,36 @@ dialog[open]{gap:6px}.bar{position:absolute;top:4px;right:8px;z-index:3;padding:
  .moviebar h2{font-size:1.12rem}.links:has(.watch:not([hidden])){font-size:.85rem;gap:12px}
 }
 /* The full extent of the masterplan and the entire canopy must stay visible. */
-.card:is([data-key=bizjak],[data-key=nomago]){
+.card:is([data-key=la-playa],[data-key=bizjak],[data-key=nomago]){
   background:#17251f;flex-direction:column;justify-content:center;align-items:stretch
 }
-.card:is([data-key=bizjak],[data-key=nomago]) img{position:static;object-fit:contain;flex:1;min-height:0;transform:none}
-.card:is([data-key=bizjak],[data-key=nomago]):after{display:none}
-.card:is([data-key=bizjak],[data-key=nomago]) .caption{padding:9px clamp(11px,1vw,22px) 12px}
-.card:is([data-key=bizjak],[data-key=nomago]) small{margin-top:3px}
-.slides [data-hero=bizjak] img,.slides [data-hero=nomago] img{object-fit:contain;background:#121d18}
-.hero:has([data-cover=bizjak]),.hero:has([data-cover=nomago]){background:#15231f}
-.hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])):after{display:none}
-.landscape:is([data-cover=bizjak],[data-cover=nomago]){inset:calc(10vh + 22px) var(--pad) calc(10vh + 22px) 44%;display:grid;place-items:center}
-.landscape:is([data-cover=bizjak],[data-cover=nomago]) img{object-fit:contain;object-position:center}
-.hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])) .intro{max-width:37vw}
-.hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])) h1{font-size:min(5.5vw,9vh)}
-.hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])) .actions{flex-wrap:wrap}
-.hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])) .reel{margin-left:0;flex-basis:100%;justify-content:left}
+.card:is([data-key=la-playa],[data-key=bizjak],[data-key=nomago]) img{position:static;object-fit:contain;flex:1;min-height:0;transform:none}
+.card:is([data-key=la-playa],[data-key=bizjak],[data-key=nomago]):after{display:none}
+.card:is([data-key=la-playa],[data-key=bizjak],[data-key=nomago]) .caption{padding:9px clamp(11px,1vw,22px) 12px}
+.card:is([data-key=la-playa],[data-key=bizjak],[data-key=nomago]) small{margin-top:3px}
+.slides [data-hero=la-playa] img,.slides [data-hero=bizjak] img,.slides [data-hero=nomago] img{object-fit:contain;background:#121d18}
+.hero:has([data-cover=la-playa]),.hero:has([data-cover=bizjak]),.hero:has([data-cover=nomago]){background:#15231f}
+.hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])):after{display:none}
+.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago]){inset:calc(10vh + 22px) var(--pad) calc(10vh + 22px) 44%;display:grid;place-items:center}
+.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago]) img{object-fit:contain;object-position:center}
+.hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])) .intro{max-width:37vw}
+.hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])) h1{font-size:min(5.5vw,9vh)}
+.hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])) .actions{flex-wrap:wrap}
+.hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])) .reel{margin-left:0;flex-basis:100%;justify-content:left}
 @media(max-width:1050px){
-  .hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])) .intro{max-width:none;padding:18px 0}
-  .hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])) h1{font-size:clamp(2rem,6.7vw,3rem);margin:8px 0}
-  .hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])) h1 br{display:none}
-  .hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])) h1 em:before{content:' '}
-  .hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])) .actions{margin-top:12px}
-  .landscape:is([data-cover=bizjak],[data-cover=nomago]){position:relative;inset:auto;order:1;aspect-ratio:16/9;max-height:40svh;width:100%;margin:auto}
+  .hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])) .intro{max-width:none;padding:18px 0}
+  .hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])) h1{font-size:clamp(2rem,6.7vw,3rem);margin:8px 0}
+  .hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])) h1 br{display:none}
+  .hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])) h1 em:before{content:' '}
+  .hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])) .actions{margin-top:12px}
+  .landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago]){position:relative;inset:auto;order:1;aspect-ratio:16/9;max-height:40svh;width:100%;margin:auto}
   .showcase{order:2}
-  .hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])) .showcase{padding-top:10px}
+  .hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])) .showcase{padding-top:10px}
 }
 @media(max-width:560px){
-  .hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])) .sub{font-size:.92rem}
-  .hero:has(.landscape:is([data-cover=bizjak],[data-cover=nomago])) .intro{padding-bottom:8px}
+  .hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])) .sub{font-size:.92rem}
+  .hero:has(.landscape:is([data-cover=la-playa],[data-cover=bizjak],[data-cover=nomago])) .intro{padding-bottom:8px}
 }
+
+#resort img{object-fit:contain;object-position:center}
+@media(max-width:760px){#resort img{height:auto;max-height:none}}
